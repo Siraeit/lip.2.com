@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> รวมรูปหลุดสุดๆ </title>
+    <style>
+        /* (*** โค้ด CSS เดิม: คงเดิม ***) */
+        body {
+            background-color: #ffffff;
+         font-family: Arial, sans-serif;
+         display: flex;
+         flex-direction: column;
+         justify-content: center;
+         align-items: center;
+         height: 100vh;
+         margin: 0;
+         background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23f0f0f0" fill-opacity="1" d="M0,96L48,117.3C96,139,192,181,288,181.3C384,181,480,139,576,133.3C672,128,768,160,864,165.3C960,171,1056,149,1152,144C1248,139,1344,149,1392,154.7L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+         background-repeat: no-repeat;
+         background-position: center bottom;
+         background-size: cover;
+         /* *** เพิ่มโค้ด Filter ที่นี่ *** */
+         filter: hue-rotate(330deg) saturate(1.5);
+}
+        
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(136, 136, 136, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            padding: 12px 15px;
+            width: 300px;
+            max-width: 80%;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffffff;
+        }
+
+        .unlock-button {
+            padding: 10px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #7e7e7e;
+            border: 2px solid #7e7e7e;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* เอฟเฟกต์เปลี่ยนสีเมื่อเมาส์ชี้ (Hover Effect) */
+        .unlock-button:hover {
+            background-color: #7e7e7e;
+            border-color: #7e7e7e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>ใส่ API เพื่อดูรูปพิเศษ</h1> 
+        <input type="text" id="keyInput" placeholder="ใส่ API ที่นี่">
+        <button class="unlock-button" id="unlockButton">ปลดล็อก</button>
+    </div>
+
+    <h1>บุคครที่มีในเว็บ</h1>
+    <h3>มีดังนี้ : น้อง โต้ : API.1</h3>
+    <h3>มีดังนี้ : น้อง ชิ  : API.2</h3>
+    <h3>มีดังนี้ : น้อง ฟิว : API.3</h3>
+    <h3>มีดังนี้ : น้อง ? </h3>
+    <script>
+
+        
+        // *** โค้ด JavaScript สำหรับตรวจสอบ KEY หลายตัว ***
+
+        // 1. กำหนด KEY และหน้าที่สอดคล้องกัน
+        const keyMap = {
+        "API.1": "AUTO.html", 
+        "API.2": "อ้อยนักล่า.html",
+        "API.3": "ฟิว.html",
+        };
+        
+        // 2. รับองค์ประกอบจาก HTML
+        const keyInput = document.getElementById('keyInput');
+        const unlockButton = document.getElementById('unlockButton');
+
+        // 3. ฟังก์ชันสำหรับตรวจสอบ
+        function checkKey() {
+            const userKey = keyInput.value.trim();
+            
+            // ตรวจสอบว่า KEY ที่ผู้ใช้ป้อนมีอยู่ใน keyMap หรือไม่
+            if (keyMap[userKey]) {
+                // ถ้า KEY ถูกต้อง: เปลี่ยนหน้าไปยัง URL ที่กำหนดไว้
+                window.location.href = keyMap[userKey]; 
+            } else {
+                // ถ้า KEY ไม่ถูกต้อง: แจ้งเตือนผู้ใช้
+                alert("API ไม่ถูกต้อง! กรุณาลองใหม่อีกครั้ง");
+                keyInput.value = ""; // ล้างช่อง input
+                keyInput.focus(); // ให้ cursor กลับไปที่ช่อง input
+            }
+        }
+
+        // 4. ผูกฟังก์ชันเข้ากับปุ่ม (เมื่อคลิก)
+        unlockButton.addEventListener('click', checkKey);
+
+        // 5. เพิ่มความสะดวก: ตรวจสอบเมื่อกด Enter ในช่อง input
+        keyInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault(); // ป้องกันการส่งฟอร์มมาตรฐาน
+                checkKey();
+            }
+            
+        });
+        
+    </script>
+</body>
+</html>
